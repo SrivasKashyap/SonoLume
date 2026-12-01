@@ -1,0 +1,29 @@
+#include <AFMotor.h>
+
+AF_DCMotor m1(1);
+AF_DCMotor m2(2);
+AF_DCMotor m3(3);
+int r, g, b;
+
+void setup() {
+  Serial.begin(115200);
+  m1.setSpeed(0);
+  m2.setSpeed(0);
+  m3.setSpeed(0);
+  m1.run(BACKWARD);
+  m2.run(BACKWARD);
+  m3.run(BACKWARD);
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    r = Serial.parseInt();
+    g = Serial.parseInt();
+    b = Serial.parseInt();
+    if (Serial.read() == '\n') {
+      m1.setSpeed(r > 15 ? constrain(r, 0, 255) : 0);
+      m2.setSpeed(g > 15 ? constrain(g, 0, 255) : 0);
+      m3.setSpeed(b > 15 ? constrain(b, 0, 255) : 0);
+    }
+  }
+}
