@@ -1,4 +1,4 @@
-cat << 'EOF' > README.md
+
 # SonoLume
 
 Real-time audio- and video-reactive lighting for a 12V RGB LED strip (60 LEDs) using an **Arduino Uno**, **Adafruit Motor Shield**, and a host script that maps screen colors to RGB channels and audio loudness to brightness.
